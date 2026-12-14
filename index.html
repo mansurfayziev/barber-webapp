@@ -125,8 +125,9 @@ function render() {
   }
   const sv = document.getElementById("services");
   sv.innerHTML = "";
-  if (!S.s) S.s = D.s[0][0];
-  for (const [id, name, price, d] of D.s) {
+  const shown = D.s.filter(x => !x[4]);              // x[4] = 1 — владелец скрыл услугу
+  if (!S.s || !shown.some(x => x[0] === S.s)) S.s = shown[0][0];
+  for (const [id, name, price, d] of shown) {
     const b = el("button", "row" + (S.s === id ? " on" : ""),
       `<span>${esc(name)}<div class="meta">${d} мин</div></span><span class="price">${price}${esc(D.cur)}</span>`);
     b.onclick = () => { S.s = id; S.t = null; render(); };
