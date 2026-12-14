@@ -189,7 +189,13 @@ function updateButton() {
 
 if (tg) { tg.ready(); tg.expand(); tg.MainButton.onClick(send); }
 document.getElementById("fallback").onclick = send;
-if (!D) document.querySelector("main").innerHTML = "<p class='empty'>Откройте запись из бота: кнопка «Записаться в окне».</p>";
+const botParam = new URLSearchParams(location.search).get("bot");
+if (!D && inTelegram && botParam && /^[A-Za-z0-9_]{5,32}$/.test(botParam)) {
+  // открыли кнопкой «Открыть» из списка чатов (главное Mini App, адрес без расписания) — ведём в бота, на выбор мастера
+  document.querySelector("main").innerHTML = "<p class='empty'>Открываю запись…</p>";
+  tg.openTelegramLink(`https://t.me/${botParam}?start=book`);
+  setTimeout(() => tg.close(), 400);
+} else if (!D) document.querySelector("main").innerHTML = "<p class='empty'>Откройте запись из бота: кнопка «Записаться» слева от поля ввода.</p>";
 else render();
 </script>
 </body>
