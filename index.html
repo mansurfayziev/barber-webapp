@@ -79,7 +79,7 @@ const label = m => hhmm(m).slice(0, 2) + ":" + hhmm(m).slice(2);
 const ymd = s => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8));
 
 let D;
-try { D = decode(location.hash.slice(1)); } catch (e) { D = null; }
+try { D = decode(new URLSearchParams(location.search).get("d") || ""); } catch (e) { D = null; }
 const S = { m: "any", s: null, d: null, t: null };
 
 function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
