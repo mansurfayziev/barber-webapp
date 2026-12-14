@@ -166,8 +166,12 @@ function chosenText() {
 }
 function send() {
   if (S.t == null) return;
-  const data = JSON.stringify({ m: S.m, s: S.s, d: S.d, t: hhmm(S.t) });
-  if (inTelegram) tg.sendData(data); else alert(data);
+  // окно из кнопки меню не умеет sendData — передаём выбор ссылкой на бота: /start w_<мастер>_<услуга>_<день>_<время>
+  const mi = S.m === "any" ? "a" : D.m.findIndex(x => x[0] === S.m);
+  const si = D.s.findIndex(x => x[0] === S.s);
+  const link = `https://t.me/${D.b}?start=w_${mi}_${si}_${S.d}_${hhmm(S.t)}`;
+  if (inTelegram) { tg.openTelegramLink(link); setTimeout(() => tg.close(), 400); }
+  else alert(link);
 }
 const inTelegram = !!(tg && tg.platform && tg.platform !== "unknown");
 function updateButton() {
